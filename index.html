@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Search API</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Login View -->
+  <div id="login-view" class="view active">
+    <!-- Overlay for darkening the background -->
+    <div class="bg-overlay"></div>
+    <div class="login-wrapper">
+      <div class="login-box">
+        <h1>Login</h1>
+        <form id="login-form">
+          <div class="input-container">
+            <span>&#9993;</span>
+            <input type="email" id="email" required placeholder="Enter Email">
+          </div>
+          <div class="input-container">
+            <span>&#128274;</span>
+            <input type="password" id="password" required placeholder="Enter Password">
+          </div>
+          <button type="submit" class="login-btn">Login</button>
+          <div id="login-error" class="error-msg hidden">Invalid email or password</div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Movie View -->
+  <div id="movie-view" class="view hidden">
+    <!-- Required minimal elements to prevent JS errors and allow logout -->
+    <span id="user-greeting" style="display:none;"></span>
+    <button id="logout-btn"
+      style="position:absolute; top:20px; right:20px; z-index:100; background:transparent; border:1px solid rgba(255,255,255,0.3); color:white; padding:6px 14px; border-radius:4px; cursor:pointer;">Logout</button>
+
+    <div class="movie-header">
+      <h1>🎬 Movie Search</h1>
+      <form id="search-form" class="search-controls">
+        <input type="text" id="search-input" placeholder="Enter movie name" required>
+        <button type="submit">Search</button>
+      </form>
+      <div id="search-error" class="error-msg hidden" style="text-align: center; color: #cc2323; margin-top: 10px;">
+      </div>
+    </div>
+
+    <div id="loading" class="hidden" style="text-align: center; color: white;">Loading...</div>
+
+    <div id="movie-results" class="movies-grid">
+      <!-- Cards rendered via JS -->
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
